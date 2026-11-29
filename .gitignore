@@ -1,1 +1,12 @@
 .DS_Store
+
+# Datasets downloaded by torchvision etc.
+data/
+
+# Trained model weights
+*.pth
+*.pt
+
+# Jupyter / Python caches
+.ipynb_checkpoints/
+__pycache__/
