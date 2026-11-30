@@ -18,6 +18,7 @@ class ConvolutionalNeuralNetwork(nn.Module):
             optimization_mode=OptimizationMode.ADAM,
             device="cpu",
             learning_rate=0.001,
+            weight_decay=0.01,
             patience=None):
         
         super(ConvolutionalNeuralNetwork, self).__init__()
@@ -28,6 +29,7 @@ class ConvolutionalNeuralNetwork(nn.Module):
         self.label = label
         
         self.learning_rate = learning_rate
+        self.weight_decay = weight_decay
         self.patience = patience
 
         self.optimization_mode = optimization_mode
@@ -92,7 +94,7 @@ def train_conv_model(model, train_loader, dev_loader, max_epochs=1000):
         case OptimizationMode.ADAM:
             optimizer = torch.optim.Adam(model.parameters(), lr=model.learning_rate)
         case OptimizationMode.ADAMW:
-            optimizer = torch.optim.AdamW(model.parameters(), lr=model.learning_rate)
+            optimizer = torch.optim.AdamW(model.parameters(), lr=model.learning_rate, weight_decay=model.weight_decay)
         case _:
             raise ValueError(f"Unknown optimization mode: {model.optimization_mode}")
         
